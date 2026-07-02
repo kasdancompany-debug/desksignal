@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
+  Contact,
   Target,
   TrendingDown,
   Bot,
@@ -37,6 +38,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 const primaryNav = [
   { title: "Today", href: "/dashboard", icon: LayoutDashboard },
+  { title: "Leads", href: "/leads", icon: Contact },
   { title: "Opportunity Feed", href: "/opportunity-feed", icon: Target },
   { title: "Lost Opportunity", href: "/lost-opportunity", icon: TrendingDown },
   { title: "BDC Assistant", href: "/bdc-assistant", icon: Bot },

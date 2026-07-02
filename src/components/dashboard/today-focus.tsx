@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Contact,
   Flame,
   Phone,
   Target,
@@ -60,7 +61,11 @@ export function TodayFocus({
           </p>
 
           <div className="mt-5 flex flex-wrap gap-2">
-            <Button className="gap-2" render={<Link href="/opportunity-feed" />}>
+            <Button className="gap-2" nativeButton={false} render={<Link href="/leads" />}>
+              <Contact className="h-4 w-4" />
+              View all leads
+            </Button>
+            <Button className="gap-2" nativeButton={false} render={<Link href="/opportunity-feed" />}>
               <Phone className="h-4 w-4" />
               Call hot shoppers
             </Button>
