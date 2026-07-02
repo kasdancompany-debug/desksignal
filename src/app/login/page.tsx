@@ -50,10 +50,10 @@ export default function LoginPage() {
           </p>
           <div className="grid grid-cols-2 gap-4 pt-4">
             {[
-              { label: "VIN Views", value: "1,563" },
-              { label: "Hot Leads", value: "23" },
-              { label: "Form Starts", value: "187" },
-              { label: "Return Visitors", value: "412" },
+              { label: "Hot shopper alerts", value: "Real-time" },
+              { label: "Lost lead recovery", value: "Built-in" },
+              { label: "VIN-level intel", value: "Per vehicle" },
+              { label: "BDC follow-up copy", value: "One click" },
             ].map((stat) => (
               <div
                 key={stat.label}
@@ -118,7 +118,7 @@ export default function LoginPage() {
               </Button>
             </form>
             <p className="mt-4 text-center text-xs text-muted-foreground">
-              Demo mode — any credentials will sign you in
+              Sign-in requires Supabase Auth — see GO_LIVE.md to enable.
             </p>
           </CardContent>
         </Card>

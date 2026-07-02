@@ -16,7 +16,7 @@ function LoginView({
   onSuccess: (settings: ExtensionSettings) => void;
 }) {
   const [apiKey, setApiKey] = useState("");
-  const [apiBaseUrl, setApiBaseUrl] = useState("http://localhost:3000");
+  const [apiBaseUrl, setApiBaseUrl] = useState("https://desksignal.vercel.app");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -64,7 +64,7 @@ function LoginView({
             id="apiBaseUrl"
             value={apiBaseUrl}
             onChange={(e) => setApiBaseUrl(e.target.value)}
-            placeholder="http://localhost:3000"
+            placeholder="https://desksignal.vercel.app"
             required
           />
         </div>
@@ -83,7 +83,6 @@ function LoginView({
         <button type="submit" className="primary" disabled={loading}>
           {loading ? "Connecting…" : "Connect SignalDesk"}
         </button>
-        <p className="muted">Demo key: sd_ext_demo_key</p>
       </form>
     </div>
   );

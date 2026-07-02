@@ -17,45 +17,6 @@ export interface PixelDebugEvent {
 const MAX_EVENTS = 100;
 const events: PixelDebugEvent[] = [];
 
-function seedDemoEvents() {
-  const siteId = getDefaultSiteId();
-  const now = Date.now();
-
-  const seeds: Omit<PixelDebugEvent, "id">[] = [
-    {
-      siteId,
-      eventType: "page_view",
-      url: "https://www.lonestarmotors.com/inventory",
-      receivedAt: new Date(now - 4 * 60_000).toISOString(),
-      source: "live",
-      metadata: { title: "Inventory | Lone Star Motors" },
-    },
-    {
-      siteId,
-      eventType: "vin_view",
-      url: "https://www.lonestarmotors.com/inventory/honda-accord-sport-2024",
-      vin: "1HGBH41JXMN109186",
-      receivedAt: new Date(now - 3 * 60_000).toISOString(),
-      source: "live",
-      metadata: { make: "Honda", model: "Accord", year: 2024 },
-    },
-    {
-      siteId,
-      eventType: "finance_click",
-      url: "https://www.lonestarmotors.com/inventory/honda-accord-sport-2024",
-      receivedAt: new Date(now - 2 * 60_000).toISOString(),
-      source: "live",
-      metadata: { trigger: "button_click", label: "Get Pre-Approved" },
-    },
-  ];
-
-  for (const seed of seeds) {
-    events.push({ ...seed, id: `evt_seed_${events.length}` });
-  }
-}
-
-seedDemoEvents();
-
 export function recordPixelEvent(
   event: Omit<PixelDebugEvent, "id" | "receivedAt"> & {
     receivedAt?: string;
@@ -85,4 +46,12 @@ export function getRecentPixelEvents(
 export function getLastLiveEventAt(siteId: string): string | null {
   const live = events.find((e) => e.siteId === siteId && e.source === "live");
   return live?.receivedAt ?? null;
+}
+
+export function clearPixelDebugEvents(): void {
+  events.length = 0;
+}
+
+export function getDefaultSiteIdForStore(): string {
+  return getDefaultSiteId();
 }
