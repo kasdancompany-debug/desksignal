@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "SignalDesk",
+  "version": "1.1.0",
+  "description": "SignalDesk — VIN-level shopper intelligence on inventory pages with glass UI, copy-ready follow-ups, and full vehicle intelligence.",
+  "permissions": ["storage", "activeTab", "tabs"],
+  "host_permissions": ["http://localhost:3000/*", "https://*/*"],
+  "action": {
+    "default_title": "SignalDesk",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
